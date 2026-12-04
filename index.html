@@ -122,5 +122,39 @@
 <dialog id="homeDialog" aria-labelledby="dialogTitle"><form method="dialog" class="dialog-content"><header><p class="eyebrow gold" id="dialogEyebrow">GRID.AI / PREVIEW</p><button class="icon-button dialog-close" value="close" aria-label="Close dialog">×</button></header><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div id="dialogApproval" hidden><label for="decisionComment">Decision comment (optional)</label><textarea id="decisionComment" maxlength="500" rows="3" placeholder="Add a note for this demo decision"></textarea></div><div class="dialog-actions"><button class="secondary-button" value="close">Close</button><button class="secondary-button" id="rejectApproval" type="button" hidden>Reject in demo</button><button class="primary-button" id="approveApproval" type="button" hidden>Approve in demo</button></div></form></dialog>
 <div class="home-toast" id="homeToast" role="status" aria-live="polite"></div>
 <section class="notification-banners" id="notificationBanners" aria-label="Recent GRID.AI notifications"></section><div class="notification-announcer" id="notificationAnnouncer" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="gridProgressDialog" aria-labelledby="gridProgressTitle" aria-describedby="gridProgressIntro" style="width:min(560px,calc(100% - 30px));max-height:calc(100% - 30px);overflow:auto">
+<form method="dialog" class="dialog-content">
+<header><span class="eyebrow gold">GRID.AI / DEVELOPMENT PREVIEW</span><button class="icon-button dialog-close" value="close" aria-label="Close development preview">×</button></header>
+<h2 id="gridProgressTitle">A look at the future of GRID.AI</h2>
+<p id="gridProgressIntro">GRID.AI is actively under development. The real application is currently terminal-first, and a full graphical user interface has not yet been built.</p>
+<p>This interactive website is a concept mockup of how I envision the future interface, based on capabilities that already exist in GRID.AI or are currently being developed.</p>
+<div style="border-top:1px solid var(--line);padding-top:14px;margin-top:16px">
+<span class="eyebrow gold">CURRENT DEVELOPMENT FOCUS</span>
+<p>Local AI inference, specialized agents, coordinated tasks, persistent memory, and human-approved computer assistance. Current work focuses on improving the reliability of the core system before building its graphical interface.</p>
+</div>
+<p style="border-left:2px solid var(--gold);padding-left:12px">The activity, conversations, workflows, and system data shown here are simulated. This demo is not connected to the live GRID.AI backend.</p>
+<div class="dialog-actions"><button class="primary-button" value="continue" autofocus>Explore the demo</button></div>
+</form>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById("gridProgressDialog");
+  const key = "gridai-development-preview-v1";
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === "1"; } catch {}
+  function showOnHome() {
+    if (seen || document.getElementById("workspaceName").textContent.trim() !== "HOME" || document.querySelector("dialog[open]")) return;
+    dialog.showModal();
+    seen = true;
+    try { sessionStorage.setItem(key, "1"); } catch {}
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new MutationObserver(showOnHome);
+    observer.observe(document.getElementById("workspaceName"), { childList: true, characterData: true, subtree: true });
+    document.addEventListener("close", showOnHome, true);
+    showOnHome();
+  }, { once: true });
+})();
+</script>
 </body>
 </html>
